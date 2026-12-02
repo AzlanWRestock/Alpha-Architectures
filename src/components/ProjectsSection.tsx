@@ -5,6 +5,7 @@ import {
   ChevronRight,
   Images,
   Info,
+  Maximize2,
   X,
 } from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
@@ -33,7 +34,12 @@ export function ProjectsSection({onInquireProject}: ProjectsSectionProps) {
     null,
   );
   const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
+  const [ongoingLightboxIndex, setOngoingLightboxIndex] = useState<
+    number | null
+  >(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  const ongoingPhotos = SITE_CONFIG.ongoingProjects.photos;
 
   const filteredProjects = useMemo<readonly ProjectItem[]>(() => {
     if (activeCategory === 'All') {
@@ -60,27 +66,53 @@ export function ProjectsSection({onInquireProject}: ProjectsSectionProps) {
   }, [selectedProject]);
 
   const openProjectGallery = (project: ProjectItem, startIndex = 0) => {
+    setOngoingLightboxIndex(null);
     setSelectedProject(project);
     setActiveGalleryIndex(startIndex);
   };
 
-  // Keyboard navigation in Lightbox Modal (Escape, ArrowLeft, ArrowRight)
+  const openOngoingLightbox = (index: number) => {
+    setSelectedProject(null);
+    setOngoingLightboxIndex(index);
+  };
+
+  // Keyboard navigation in Lightbox Modals (Escape, ArrowLeft, ArrowRight)
   useEffect(() => {
-    if (!selectedProject) return;
+    if (!selectedProject && ongoingLightboxIndex === null) return;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setSelectedProject(null);
-      } else if (event.key === 'ArrowRight' && modalGallery.length > 1) {
-        setActiveGalleryIndex((prev) => (prev + 1) % modalGallery.length);
-      } else if (event.key === 'ArrowLeft' && modalGallery.length > 1) {
-        setActiveGalleryIndex(
-          (prev) => (prev - 1 + modalGallery.length) % modalGallery.length,
-        );
+        setOngoingLightboxIndex(null);
+      } else if (selectedProject && modalGallery.length > 1) {
+        if (event.key === 'ArrowRight') {
+          setActiveGalleryIndex((prev) => (prev + 1) % modalGallery.length);
+        } else if (event.key === 'ArrowLeft') {
+          setActiveGalleryIndex(
+            (prev) => (prev - 1 + modalGallery.length) % modalGallery.length,
+          );
+        }
+      } else if (ongoingLightboxIndex !== null && ongoingPhotos.length > 1) {
+        if (event.key === 'ArrowRight') {
+          setOngoingLightboxIndex((prev) =>
+            prev === null ? 0 : (prev + 1) % ongoingPhotos.length,
+          );
+        } else if (event.key === 'ArrowLeft') {
+          setOngoingLightboxIndex((prev) =>
+            prev === null
+              ? 0
+              : (prev - 1 + ongoingPhotos.length) % ongoingPhotos.length,
+          );
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedProject, modalGallery.length]);
+  }, [
+    selectedProject,
+    modalGallery.length,
+    ongoingLightboxIndex,
+    ongoingPhotos.length,
+  ]);
 
   const handleImageError = (key: string) => {
     setFailedImages((prev) => ({...prev, [key]: true}));
@@ -523,6 +555,96 @@ export function ProjectsSection({onInquireProject}: ProjectsSectionProps) {
             })}
           </div>
         )}
+
+        {/* Unified Ongoing Projects Gallery */}
+        <div
+          id="ongoing-projects"
+          className="mt-16 pt-14 border-t border-[#E5DFD2]"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="h-[2px] w-8 bg-[#C59B27]"
+                />
+                <p className="text-sm font-semibold text-[#1D4ED8] tracking-wide">
+                  Active Site Documentation
+                </p>
+              </div>
+              <h3 className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B1B3B] [text-wrap:balance]">
+                {SITE_CONFIG.ongoingProjects.title}
+              </h3>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#475569]">
+                {SITE_CONFIG.ongoingProjects.intro}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5 text-xs sm:text-sm text-[#475569] shrink-0">
+              <span className="font-semibold text-[#0B1B3B] tabular-nums">
+                {ongoingPhotos.length} Site Photographs
+              </span>
+              <span aria-hidden="true" className="text-[#C59B27]">
+                ·
+              </span>
+              <span>Select any photo to enlarge</span>
+            </div>
+          </div>
+
+          <div className="mt-7 rounded-xl border border-[#E5DFD2] bg-white p-3.5 sm:p-5">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+              {ongoingPhotos.map((photo, index) => {
+                const imgKey = `ongoing-${index}`;
+                const imgFailed = failedImages[imgKey];
+
+                return (
+                  <button
+                    key={photo.src}
+                    type="button"
+                    onClick={() => openOngoingLightbox(index)}
+                    aria-label={`View ongoing construction photograph ${index + 1} of ${ongoingPhotos.length}`}
+                    className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[#E5DFD2] bg-[#0B1B3B] text-left transition-colors duration-150 hover:border-[#1D4ED8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] cursor-pointer"
+                  >
+                    {!imgFailed ? (
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={() => handleImageError(imgKey)}
+                        style={{
+                          objectPosition:
+                            photo.objectPosition ?? 'center center',
+                        }}
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <div className="h-full w-full bg-gradient-to-br from-[#0B1B3B] to-[#1E40AF] flex items-center justify-center">
+                        <Building
+                          className="h-8 w-8 text-white/30"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    )}
+
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071228]/55 via-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    />
+
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#C59B27]/50 bg-[#0B1B3B]/85 text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    >
+                      <Maximize2 className="h-4 w-4" />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
       </div>
 
       {/* Accessible Project Detail Gallery & Lightbox Modal */}
@@ -750,6 +872,136 @@ export function ProjectsSection({onInquireProject}: ProjectsSectionProps) {
                 >
                   Close Preview
                 </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Ongoing Projects Enlarged Photo Lightbox Modal */}
+      {ongoingLightboxIndex !== null && ongoingPhotos[ongoingLightboxIndex] && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="ongoing-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071228]/88 backdrop-blur-xs p-3 sm:p-6"
+          onClick={() => setOngoingLightboxIndex(null)}
+        >
+          <div
+            className="relative w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-xl border border-[#E5DFD2] bg-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setOngoingLightboxIndex(null)}
+              aria-label="Close ongoing construction photo viewer"
+              className="absolute right-4 top-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#C59B27]/40 bg-[#0B1B3B]/90 text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="relative w-full h-[52vh] sm:h-[66vh] bg-[#071228] overflow-hidden flex items-center justify-center">
+              {!failedImages[`ongoing-modal-${ongoingLightboxIndex}`] ? (
+                <img
+                  src={ongoingPhotos[ongoingLightboxIndex].src}
+                  alt={ongoingPhotos[ongoingLightboxIndex].alt}
+                  referrerPolicy="no-referrer"
+                  onError={() =>
+                    handleImageError(`ongoing-modal-${ongoingLightboxIndex}`)
+                  }
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <div className="h-72 w-full bg-gradient-to-br from-[#0B1B3B] to-[#1E40AF] flex items-center justify-center text-white">
+                  <Building
+                    className="h-14 w-14 text-white/30"
+                    aria-hidden="true"
+                  />
+                </div>
+              )}
+
+              {ongoingPhotos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOngoingLightboxIndex((prev) =>
+                        prev === null
+                          ? 0
+                          : (prev - 1 + ongoingPhotos.length) %
+                            ongoingPhotos.length,
+                      )
+                    }
+                    aria-label="Previous construction photograph"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#C59B27]/40 bg-[#0B1B3B]/85 text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <ChevronLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOngoingLightboxIndex((prev) =>
+                        prev === null ? 0 : (prev + 1) % ongoingPhotos.length,
+                      )
+                    }
+                    aria-label="Next construction photograph"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-md border border-[#C59B27]/40 bg-[#0B1B3B]/85 text-white hover:bg-[#1D4ED8] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    <ChevronRight className="h-5 w-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            <div className="bg-[#FAF8F4] px-5 py-4 sm:px-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="h-[2px] w-6 bg-[#C59B27]"
+                  />
+                  <h4
+                    id="ongoing-modal-title"
+                    className="font-display text-base sm:text-lg font-bold text-[#0B1B3B]"
+                  >
+                    {SITE_CONFIG.ongoingProjects.title}
+                  </h4>
+                </div>
+                <p className="text-xs sm:text-sm font-semibold tabular-nums text-[#1D4ED8]">
+                  {String(ongoingLightboxIndex + 1).padStart(2, '0')} /{' '}
+                  {String(ongoingPhotos.length).padStart(2, '0')}
+                </p>
+              </div>
+
+              <div className="mt-4 flex gap-2 overflow-x-auto pb-1">
+                {ongoingPhotos.map((item, idx) => {
+                  const isSelected = idx === ongoingLightboxIndex;
+                  return (
+                    <button
+                      key={item.src}
+                      type="button"
+                      onClick={() => setOngoingLightboxIndex(idx)}
+                      aria-label={`View ongoing construction photograph ${idx + 1}`}
+                      aria-pressed={isSelected}
+                      className={`h-14 w-20 shrink-0 overflow-hidden rounded-md border bg-[#0B1B3B] transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8] ${
+                        isSelected
+                          ? 'border-[#C59B27] ring-2 ring-[#1D4ED8]'
+                          : 'border-[#E5DFD2] opacity-70 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        style={{
+                          objectPosition: item.objectPosition ?? 'center center',
+                        }}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

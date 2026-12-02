@@ -51,6 +51,12 @@ export interface ProjectItem {
   gallery?: ProjectGalleryImage[];
 }
 
+export interface OngoingGalleryPhoto {
+  src: string;
+  alt: string;
+  objectPosition?: string;
+}
+
 export interface ProcessStep {
   step: string;
   title: string;
@@ -603,6 +609,124 @@ export const SITE_CONFIG = {
       ],
     },
   ] satisfies ProjectItem[],
+
+  /**
+   * ==========================================================================
+   * ONGOING PROJECTS — UNIFIED CONSTRUCTION PROGRESS GALLERY
+   * ==========================================================================
+   */
+  ongoingProjects: {
+    title: 'Ongoing Projects',
+    intro:
+      'Explore our ongoing construction work, showcasing progress from site preparation and foundations to structural development.',
+    photos: [
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.22_PM_10c1bd02.jpeg',
+        alt: 'Site excavation in progress with an excavator loading soil into a dump truck',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.18_PM__1__f8dc36be.jpeg',
+        alt: 'Cleared and leveled excavation pit prepared for foundation base work',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.20_PM__2__f42d6714.jpeg',
+        alt: 'Vibratory roller compacting the excavated soil sub-grade',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.20_PM__1__f036d30e.jpeg',
+        alt: 'Crushed aggregate sub-base spread across the foundation bed with excavator on site',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.20_PM_a04b974b.jpeg',
+        alt: 'Compaction of the crushed gravel aggregate base layer using a road roller',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.18_PM_ee951cf9.jpeg',
+        alt: 'Prepared excavation pit with aggregate stockpiles ready for lean concrete work',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.21_PM__1__1fb8b4ee.jpeg',
+        alt: 'Pouring and leveling plain cement concrete (PCC) blinding over the compacted gravel base',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.19_PM_d0292135.jpeg',
+        alt: 'Cured plain cement concrete bed with layout markings for structural grid alignment',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.21_PM_2fc999bb.jpeg',
+        alt: 'Steel reinforcement mesh layout positioned over the foundation PCC bed',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.17_PM__1__722fb4fc.jpeg',
+        alt: 'Foundation steel reinforcement cages and timber shuttering boxes assembled on site',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.17_PM_5c56b47b.jpeg',
+        alt: 'Concrete placement inside braced foundation beam formwork with site crew',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.16_PM_8870cde0.jpeg',
+        alt: 'Poured reinforced concrete foundation beams and vertical column starter bars',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.16_PM__1__e305f8cd.jpeg',
+        alt: 'Water curing of concrete foundation beams with perimeter retaining steel reinforcement',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.14_PM__1__c8bca2a8.jpeg',
+        alt: 'Brick masonry substructure walls rising alongside perimeter retaining wall formwork',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.15_PM_75af0a81.jpeg',
+        alt: 'Masonry foundation walls and column reinforcement under active construction',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.14_PM_58dcae8d.jpeg',
+        alt: 'Substructure brickwork and concrete beam shuttering braced across the foundation footprint',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.13_PM__2__ae6b4739.jpeg',
+        alt: 'Completed substructure masonry bays with concrete tie beams and dewatering pump',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.12_PM_2677eb59.jpeg',
+        alt: 'Full view of foundation masonry walls, concrete tie beams, and column starter bars',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.13_PM__1__6898c178.jpeg',
+        alt: 'Backfilling earth around completed substructure foundation walls using an excavator',
+        objectPosition: 'center center',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.15_PM__1__883fe5f7.jpeg',
+        alt: 'Multi-story brick masonry and reinforced concrete slab structure during construction',
+        objectPosition: 'center 35%',
+      },
+      {
+        src: '/assets/aistudio/WhatsApp_Image_2026-11-29_at_5.18.13_PM_9a6436a6.jpeg',
+        alt: 'Two-story structural elevation undergoing exterior cement plastering on scaffolding',
+        objectPosition: 'center 38%',
+      },
+    ] satisfies OngoingGalleryPhoto[],
+  },
 
   whyChooseUs: {
     eyebrow: 'Why Choose Us',
