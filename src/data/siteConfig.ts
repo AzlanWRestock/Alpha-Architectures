@@ -266,154 +266,9 @@ export const SITE_CONFIG = {
    * ==========================================================================
    */
   projectsNotice:
-    'Showcasing genuine Alpha Architecture & Developers projects—featuring Platinum Arcade (Commercial & Residential Mixed-Use in Sector N), The 4-Kanal Signature Residence (Under Construction), and 11-Marla Residence (Completed in Sector C1) in Bahria Enclave, Islamabad, alongside confirmed residential exterior photography.',
+    'Showcasing genuine Alpha Architecture & Developers projects—featuring 11-Marla Residence (Completed in Sector C1), The 4-Kanal Signature Residence (Completed), and Platinum Arcade (Commercial & Residential Mixed-Use in Sector N) in Bahria Enclave, Islamabad, alongside confirmed residential exterior photography.',
 
   projects: [
-    {
-      id: 'platinum-arcade-bahria-enclave',
-      title: 'Platinum Arcade',
-      category: 'Commercial',
-      badgeLabel: 'Commercial · Residential · Mixed-Use',
-      locationLabel: 'Sector N, Bahria Enclave, Islamabad',
-      scaleHeading: 'Facilities',
-      scaleLabel: 'Offices & Apartments',
-      statusHeading: 'Project Type',
-      yearOrPhase: 'Commercial & Residential Mixed-Use',
-      imageOrientation: 'portrait',
-      galleryHeading: 'Furnished Apartment Interiors Gallery',
-      isPlaceholder: false,
-      image: '/assets/aistudio/1795520100650_4947a756.jpg',
-      imageAlt:
-        'Genuine exterior photograph of Platinum Arcade in Sector N, Bahria Enclave, Islamabad, showing the multi-level commercial and residential facade with Platinum Arcade signage, patterned cladding, glazed frontage, and raised entrance steps',
-      overview:
-        'Platinum Arcade is a mixed-use commercial and residential development in Sector N, Bahria Enclave, Islamabad. The project features office and apartment spaces, bringing together commercial and residential facilities within one development.',
-      scopeHighlights: [
-        'Located in Sector N, Bahria Enclave, Islamabad',
-        'Mixed-use commercial & residential development',
-        'Features office spaces alongside furnished apartment interiors',
-      ],
-      gallery: [
-        {
-          src: '/assets/aistudio/1795520100650_4947a756.jpg',
-          alt: 'Front exterior photograph of Platinum Arcade in Sector N, Bahria Enclave, Islamabad with Platinum Arcade signage, glazed upper levels, and raised pedestrian entry steps',
-          caption:
-            'Exterior elevation of Platinum Arcade in Sector N, Bahria Enclave, Islamabad, displaying the Platinum Arcade signage, glazed frontage, and street-level entrance.',
-          sectionLabel: 'Exterior Facade',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/1795520089304_ad0b12c5.jpg',
-          alt: 'Furnished residential apartment living area inside Platinum Arcade featuring a curved beige sofa, burgundy accent armchairs, recessed ceiling lighting, and compact refrigerator',
-          caption:
-            'Furnished apartment living room inside Platinum Arcade featuring a curved neutral sofa, burgundy accent seating, and marble-look tile flooring.',
-          sectionLabel: 'Apartment Living Room',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/1795520092747_f5734725.jpg',
-          alt: 'Furnished apartment lounge and kitchenette area inside Platinum Arcade showing a mounted television panel, round nesting tables, accent chair, and counter cabinetry',
-          caption:
-            'Residential apartment lounge and kitchenette zone equipped with a wall-mounted media unit, round coffee tables, and fitted counter cabinetry.',
-          sectionLabel: 'Lounge & Kitchenette',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/1795520085761_ae88a386.jpg',
-          alt: 'Furnished apartment bedroom inside Platinum Arcade with grey upholstered wingback bed, bedside lamp, full-height beige curtains, and wall-mounted air conditioner',
-          caption:
-            'Furnished apartment bedroom finished with a grey upholstered headboard, bedside nightstand lamp, full-height drapery, and air conditioning.',
-          sectionLabel: 'Apartment Bedroom I',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/1795520096503_e010266f.jpg',
-          alt: 'Furnished apartment bedroom inside Platinum Arcade showing a dark stitched headboard, patterned curtains, bedside lamp, ceiling fan, and air-conditioning unit',
-          caption:
-            'Furnished apartment bedroom featuring a dark upholstered bed frame, patterned full-height curtains, bedside lighting, and tiled floor.',
-          sectionLabel: 'Apartment Bedroom II',
-          objectPosition: 'center center',
-        },
-      ],
-    },
-    {
-      id: 'the-4-kanal-signature-residence',
-      title: 'The 4-Kanal Signature Residence',
-      category: 'Residential',
-      locationLabel: 'Bahria Enclave, Islamabad',
-      scaleLabel: '4 Kanal Residence',
-      yearOrPhase: 'Under Construction',
-      imageOrientation: 'landscape',
-      galleryHeading: 'Interior, Staircase, Courtyard & Landscaping Progress',
-      isPlaceholder: false,
-      image: '/assets/aistudio/ch_house_591711c6.jpg',
-      imageAlt:
-        'Authentic construction-phase exterior photograph of The 4-Kanal Signature Residence by Alpha Architecture and Developers in Bahria Enclave, Islamabad, showing the two-story grey plastered concrete structure, red pitched roof tiles, arched corner turret openings, boundary wall, and active site fencing under an overcast sky',
-      overview:
-        'An exceptional 4-kanal residential development by Alpha Architecture & Developers in Bahria Enclave, Islamabad. Confirmed by the company as the largest house in the enclave, this signature residence is currently under construction.',
-      scopeHighlights: [
-        '4-kanal residential plot in Bahria Enclave, Islamabad',
-        'Confirmed as the largest house in Bahria Enclave',
-        'Active construction: grey structure, pitched roofing & boundary wall',
-      ],
-      gallery: [
-        {
-          src: '/assets/aistudio/ch_house_591711c6.jpg',
-          alt: 'Exterior street view of The 4-Kanal Signature Residence under construction showing the grey plastered structure, arched corner openings, and red pitched roof tiles',
-          caption:
-            'Primary exterior elevation under construction with red pitched roof tiles, arched corner openings, and perimeter boundary wall.',
-          sectionLabel: 'Exterior Elevation',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/ch_house_int6_fa38fba1.jpg',
-          alt: 'Upper-level interior space under construction with curved ceiling opening and tall window openings looking out toward the red roof tiles',
-          caption:
-            'Upper-level interior space featuring a curved ceiling opening and tall vertical window openings overlooking the roof terraces.',
-          sectionLabel: 'Interior & Windows',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/ch_house_int5_c733375a.jpg',
-          alt: 'Multi-level interior stair hall showing the curved concrete staircase rising above and descending into the lower-level stairwell opening',
-          caption:
-            'Multi-level concrete stair hall with curved floating treads connecting the lower, main, and upper levels.',
-          sectionLabel: 'Concrete Staircase',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/ch_house_int3_be8065e5.jpg',
-          alt: 'Close-up interior photograph of the curved cantilevered concrete staircase ascending toward the upper landing during structural work',
-          caption:
-            'Close view of the sweeping curved concrete staircase and rough-plastered interior openings during construction.',
-          sectionLabel: 'Staircase Detail',
-          objectPosition: 'center 45%',
-        },
-        {
-          src: '/assets/aistudio/ch_house_int2_9a265b46.jpg',
-          alt: 'Patterned outdoor tiled courtyard walkway with recessed palm planter beds, metal garden arch, and boundary wall with stone water feature',
-          caption:
-            'Patterned tiled courtyard walkway with recessed palm beds and garden arch opening onto the lawn.',
-          sectionLabel: 'Courtyard & Walkways',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/ch_house_int1_ea08a738.jpg',
-          alt: 'Exterior covered veranda elevation and patterned tiled walkway bordering the landscaped lawn and boundary wall',
-          caption:
-            'Covered veranda elevation and tiled garden walkway running alongside the landscaped lawn.',
-          sectionLabel: 'Veranda & Walkway',
-          objectPosition: 'center center',
-        },
-        {
-          src: '/assets/aistudio/ch_house_int4_1f182b78.jpg',
-          alt: 'Elevated view across the lawn toward the tiered stone wall feature on the boundary wall and surrounding Bahria Enclave road',
-          caption:
-            'Elevated view over the lawn toward the tiered stone feature on the boundary wall and Bahria Enclave avenue.',
-          sectionLabel: 'Lawn & Landscaping',
-          objectPosition: 'center 55%',
-        },
-      ],
-    },
     {
       id: '11-marla-residence-bahria-enclave',
       title: '11-Marla Residence',
@@ -525,6 +380,85 @@ export const SITE_CONFIG = {
         },
       ],
     },
+    {
+      id: 'the-4-kanal-signature-residence',
+      title: 'The 4-Kanal Signature Residence',
+      category: 'Residential',
+      locationLabel: 'Bahria Enclave, Islamabad',
+      scaleLabel: '4 Kanal Residence',
+      yearOrPhase: 'Completed',
+      imageOrientation: 'landscape',
+      galleryHeading: 'Construction-Stage Interior, Staircase, Courtyard & Landscaping Archive',
+      isPlaceholder: false,
+      image: '/assets/aistudio/ch_house_591711c6.jpg',
+      imageAlt:
+        'Authentic construction-phase exterior photograph of The 4-Kanal Signature Residence by Alpha Architecture and Developers in Bahria Enclave, Islamabad, showing the two-story grey plastered concrete structure, red pitched roof tiles, arched corner turret openings, boundary wall, and active site fencing under an overcast sky',
+      overview:
+        'An exceptional 4-kanal completed residential development by Alpha Architecture & Developers in Bahria Enclave, Islamabad. Confirmed by the company as the largest house in the enclave; the available portfolio photographs capture earlier structural, interior, courtyard, and landscaping stages.',
+      scopeHighlights: [
+        '4-kanal residential plot in Bahria Enclave, Islamabad',
+        'Confirmed as the largest house in Bahria Enclave',
+        'Completed residence (archive photos show earlier build stages)',
+      ],
+      gallery: [
+        {
+          src: '/assets/aistudio/ch_house_591711c6.jpg',
+          alt: 'Exterior street view of The 4-Kanal Signature Residence under construction showing the grey plastered structure, arched corner openings, and red pitched roof tiles',
+          caption:
+            'Primary exterior elevation during construction with red pitched roof tiles, arched corner openings, and perimeter boundary wall.',
+          sectionLabel: 'Exterior Elevation',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/ch_house_int6_fa38fba1.jpg',
+          alt: 'Upper-level interior space under construction with curved ceiling opening and tall window openings looking out toward the red roof tiles',
+          caption:
+            'Upper-level interior space featuring a curved ceiling opening and tall vertical window openings overlooking the roof terraces.',
+          sectionLabel: 'Interior & Windows',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/ch_house_int5_c733375a.jpg',
+          alt: 'Multi-level interior stair hall showing the curved concrete staircase rising above and descending into the lower-level stairwell opening',
+          caption:
+            'Multi-level concrete stair hall with curved floating treads connecting the lower, main, and upper levels.',
+          sectionLabel: 'Concrete Staircase',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/ch_house_int3_be8065e5.jpg',
+          alt: 'Close-up interior photograph of the curved cantilevered concrete staircase ascending toward the upper landing during structural work',
+          caption:
+            'Close view of the sweeping curved concrete staircase and rough-plastered interior openings during construction.',
+          sectionLabel: 'Staircase Detail',
+          objectPosition: 'center 45%',
+        },
+        {
+          src: '/assets/aistudio/ch_house_int2_9a265b46.jpg',
+          alt: 'Patterned outdoor tiled courtyard walkway with recessed palm planter beds, metal garden arch, and boundary wall with stone water feature',
+          caption:
+            'Patterned tiled courtyard walkway with recessed palm beds and garden arch opening onto the lawn.',
+          sectionLabel: 'Courtyard & Walkways',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/ch_house_int1_ea08a738.jpg',
+          alt: 'Exterior covered veranda elevation and patterned tiled walkway bordering the landscaped lawn and boundary wall',
+          caption:
+            'Covered veranda elevation and tiled garden walkway running alongside the landscaped lawn.',
+          sectionLabel: 'Veranda & Walkway',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/ch_house_int4_1f182b78.jpg',
+          alt: 'Elevated view across the lawn toward the tiered stone wall feature on the boundary wall and surrounding Bahria Enclave road',
+          caption:
+            'Elevated view over the lawn toward the tiered stone feature on the boundary wall and Bahria Enclave avenue.',
+          sectionLabel: 'Lawn & Landscaping',
+          objectPosition: 'center 55%',
+        },
+      ],
+    },
     /*
      * PROVISIONAL RESIDENTIAL EXTERIOR GROUP A (Editable)
      * - Covers uploaded files `house 1ext.jpg` / `house 4ext.jpg` (verified
@@ -604,6 +538,72 @@ export const SITE_CONFIG = {
           caption:
             'Street elevation (house 2 & 3 group) showing two neighboring residences side by side; specific Alpha Architecture & Developers unit confirmation, location, and plot size pending.',
           sectionLabel: 'Street Elevation',
+          objectPosition: 'center center',
+        },
+      ],
+    },
+    {
+      id: 'platinum-arcade-bahria-enclave',
+      title: 'Platinum Arcade',
+      category: 'Commercial',
+      badgeLabel: 'Commercial · Residential · Mixed-Use',
+      locationLabel: 'Sector N, Bahria Enclave, Islamabad',
+      scaleHeading: 'Facilities',
+      scaleLabel: 'Offices & Apartments',
+      statusHeading: 'Project Type',
+      yearOrPhase: 'Commercial & Residential Mixed-Use',
+      imageOrientation: 'portrait',
+      galleryHeading: 'Furnished Apartment Interiors Gallery',
+      isPlaceholder: false,
+      image: '/assets/aistudio/1795520100650_4947a756.jpg',
+      imageAlt:
+        'Genuine exterior photograph of Platinum Arcade in Sector N, Bahria Enclave, Islamabad, showing the multi-level commercial and residential facade with Platinum Arcade signage, patterned cladding, glazed frontage, and raised entrance steps',
+      overview:
+        'Platinum Arcade is a mixed-use commercial and residential development in Sector N, Bahria Enclave, Islamabad. The project features office and apartment spaces, bringing together commercial and residential facilities within one development.',
+      scopeHighlights: [
+        'Located in Sector N, Bahria Enclave, Islamabad',
+        'Mixed-use commercial & residential development',
+        'Features office spaces alongside furnished apartment interiors',
+      ],
+      gallery: [
+        {
+          src: '/assets/aistudio/1795520100650_4947a756.jpg',
+          alt: 'Front exterior photograph of Platinum Arcade in Sector N, Bahria Enclave, Islamabad with Platinum Arcade signage, glazed upper levels, and raised pedestrian entry steps',
+          caption:
+            'Exterior elevation of Platinum Arcade in Sector N, Bahria Enclave, Islamabad, displaying the Platinum Arcade signage, glazed frontage, and street-level entrance.',
+          sectionLabel: 'Exterior Facade',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/1795520089304_ad0b12c5.jpg',
+          alt: 'Furnished residential apartment living area inside Platinum Arcade featuring a curved beige sofa, burgundy accent armchairs, recessed ceiling lighting, and compact refrigerator',
+          caption:
+            'Furnished apartment living room inside Platinum Arcade featuring a curved neutral sofa, burgundy accent seating, and marble-look tile flooring.',
+          sectionLabel: 'Apartment Living Room',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/1795520092747_f5734725.jpg',
+          alt: 'Furnished apartment lounge and kitchenette area inside Platinum Arcade showing a mounted television panel, round nesting tables, accent chair, and counter cabinetry',
+          caption:
+            'Residential apartment lounge and kitchenette zone equipped with a wall-mounted media unit, round coffee tables, and fitted counter cabinetry.',
+          sectionLabel: 'Lounge & Kitchenette',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/1795520085761_ae88a386.jpg',
+          alt: 'Furnished apartment bedroom inside Platinum Arcade with grey upholstered wingback bed, bedside lamp, full-height beige curtains, and wall-mounted air conditioner',
+          caption:
+            'Furnished apartment bedroom finished with a grey upholstered headboard, bedside nightstand lamp, full-height drapery, and air conditioning.',
+          sectionLabel: 'Apartment Bedroom I',
+          objectPosition: 'center center',
+        },
+        {
+          src: '/assets/aistudio/1795520096503_e010266f.jpg',
+          alt: 'Furnished apartment bedroom inside Platinum Arcade showing a dark stitched headboard, patterned curtains, bedside lamp, ceiling fan, and air-conditioning unit',
+          caption:
+            'Furnished apartment bedroom featuring a dark upholstered bed frame, patterned full-height curtains, bedside lighting, and tiled floor.',
+          sectionLabel: 'Apartment Bedroom II',
           objectPosition: 'center center',
         },
       ],
